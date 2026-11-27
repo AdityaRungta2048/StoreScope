@@ -26,7 +26,7 @@ After code changes, run `npm run build` again and click the reload icon on the e
 
 1. Create an account at [extensionpay.com](https://extensionpay.com) and register a new extension.
 2. Copy the extension ID it gives you.
-3. Put it in `EXTPAY_ID` in `src/config.ts` (the only TODO in the codebase).
+3. Put it in `EXTPAY_ID` in `src/config.ts` (the one placeholder left in the code).
 4. Connect a Stripe account in the ExtensionPay dashboard.
 5. Create the plans in the ExtensionPay dashboard: **$7/month** and **$49/year**. Turn on the free trial there. The code only reads `user.paid` and `user.trialStartedAt` and treats a trial as active for 7 days (`TRIAL_DAYS` in `src/config.ts`).
 

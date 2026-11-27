@@ -12,7 +12,8 @@ const extension = (): Plugin => ({
     this.emitFile({
       type: 'asset',
       fileName: 'extpay-content.js',
-      source: readFileSync(resolve(import.meta.dirname, 'node_modules/extpay/dist/ExtPay.js'), 'utf8'),
+      // Full-line comments are dropped to keep the package small.
+      source: readFileSync(resolve(import.meta.dirname, 'node_modules/extpay/dist/ExtPay.js'), 'utf8').replace(/^\s*\/\/.*\n/gm, ''),
     });
   },
 });
