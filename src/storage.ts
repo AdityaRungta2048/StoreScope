@@ -26,6 +26,12 @@ export async function getTracked(): Promise<TrackedStore[]> {
 
 export const setTracked = (tracked: TrackedStore[]) => local.set({ tracked });
 
+/** Adds a store to the tracked list if it is not there yet. */
+export async function addTracked(domain: string) {
+  const list = await getTracked();
+  if (!list.some((t) => t.domain === domain)) await setTracked([...list, { domain, addedAt: Date.now() }]);
+}
+
 export async function updateTracked(domain: string, patch: Partial<TrackedStore>) {
   const list = await getTracked();
   await setTracked(list.map((t) => (t.domain === domain ? { ...t, ...patch } : t)));
