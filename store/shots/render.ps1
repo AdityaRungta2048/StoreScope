@@ -54,6 +54,23 @@ try {
     $bmp.Dispose()
     "$($s.file).jpg"
   }
+
+  # Bare popups for the website (docs/img): 2x, transparent, cropped to the popup's height.
+  $site = Join-Path $repo 'docs\img'
+  New-Item -ItemType Directory -Force $site | Out-Null
+  foreach ($view in 'overview', 'apps', 'products', 'tracking') {
+    $png = Join-Path $root "bare-$view.png"
+    Start-Process $chrome -Wait -ArgumentList '--headless=new', '--disable-gpu', '--hide-scrollbars', '--lang=en-US', "--user-data-dir=$profileDir", '--window-size=380,590', '--force-device-scale-factor=2', '--default-background-color=00000000', '--virtual-time-budget=10000', "--screenshot=$png", "http://127.0.0.1:$port/frame.html?kind=bare&view=$view"
+    $src = [Drawing.Bitmap]::FromFile($png)
+    $h = $src.Height
+    while ($h -gt 1 -and $src.GetPixel([int]($src.Width / 2), $h - 1).A -eq 0) { $h-- }
+    $crop = $src.Clone((New-Object Drawing.Rectangle 0, 0, $src.Width, $h), $src.PixelFormat)
+    $src.Dispose()
+    $crop.Save((Join-Path $site "popup-$view.png"), [Drawing.Imaging.ImageFormat]::Png)
+    $crop.Dispose()
+    "docs/img/popup-$view.png"
+  }
+  Copy-Item (Join-Path $out 'marquee-promo-tile.jpg') (Join-Path $site 'og.jpg')
 } finally {
   Stop-Process -Id $server.Id -ErrorAction SilentlyContinue
 }

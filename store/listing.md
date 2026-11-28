@@ -88,4 +88,4 @@ No. All code is bundled in the package. The extension only fetches data (JSON an
 
 ## Privacy policy URL
 
-Host `PRIVACY.md` (e.g. as a GitHub page) and paste the URL in the listing.
+https://adityarungta2048.github.io/StoreScope/privacy.html (source: `docs/privacy.md`, served by GitHub Pages from `/docs`). Homepage: https://adityarungta2048.github.io/StoreScope/

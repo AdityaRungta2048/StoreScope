@@ -1,3 +1,10 @@
+---
+layout: page
+title: Privacy policy
+description: What the StoreScope Chrome extension does with data. Short version, everything stays on your device.
+updated: November 29, 2026
+---
+
 # Privacy policy
 
 StoreScope is a browser extension. This policy explains what it does with data.

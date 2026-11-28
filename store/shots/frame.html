@@ -30,6 +30,11 @@
   body.marquee .popup { width: 323px; }
   body.marquee .popup iframe { transform: scale(.85); }
 
+  body.bare { width: 380px; height: auto; padding: 0; display: block; background: transparent; }
+  body.bare .copy { display: none; }
+  body.bare .popup { width: 380px; box-shadow: none; }
+  body.bare .popup iframe { transform: none; }
+
   body.tile { width: 440px; height: 280px; padding: 0 36px; gap: 0; }
   body.tile .brand { font-size: 34px; margin-bottom: 14px; gap: 14px; }
   body.tile .brand img { width: 56px; height: 56px; border-radius: 12px; padding: 6px; }
@@ -52,8 +57,9 @@
     document.getElementById('popup').remove();
     document.getElementById('title').remove();
   } else {
-    const scale = q.get('kind') === 'marquee' ? 0.85 : 1.25;
-    if (q.get('kind') === 'marquee') document.body.className = 'marquee';
+    const kind = q.get('kind') || '';
+    const scale = kind === 'marquee' ? 0.85 : kind === 'bare' ? 1 : 1.25;
+    if (kind) document.body.className = kind;
     const frame = document.getElementById('frame');
     frame.src = `/popup/index.html?view=${encodeURIComponent(q.get('view') || 'overview')}`;
     // Fit the card to the popup's real height, as Chrome sizes the popup to its content (max 590px).
