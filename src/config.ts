@@ -2,7 +2,7 @@
 export const APP_NAME = 'StoreScope';
 
 /** Extension ID from the ExtensionPay dashboard (https://extensionpay.com). */
-export const EXTPAY_ID = 'storescope'; // TODO: set your ExtensionPay extension ID
+export const EXTPAY_ID = 'storescope';
 
 /** Stores a free user can track. */
 export const FREE_TRACK_LIMIT = 5;
