@@ -16,3 +16,5 @@ export const SNAPSHOT_KEEP = 90;
 /** Products fetched one by one when /products.json is blocked. */
 export const FALLBACK_PRODUCT_CAP = 50;
 export const PLAN_CACHE_MS = 10 * 60 * 1000;
+/** Host access asked for on the first Track; later Tracks need no prompt, so the popup stays open. */
+export const ALL_SITES = 'https://*/*';

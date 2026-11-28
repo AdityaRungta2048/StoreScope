@@ -1,7 +1,7 @@
 import { render } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import '../style.css';
-import { APP_NAME, FREE_EXPORT_LIMIT, FREE_TRACK_LIMIT } from '../config';
+import { ALL_SITES, APP_NAME, FREE_EXPORT_LIMIT, FREE_TRACK_LIMIT } from '../config';
 import { download, productRows, toCsv, variantRows } from '../csv';
 import { canUsePro, getPlan, type Plan } from '../pay';
 import {
@@ -91,6 +91,11 @@ function App() {
 
   useEffect(() => {
     void getPlan().then(setPlan);
+    void chrome.storage.session.get('popupTab').then(({ popupTab }) => {
+      if (popupTab !== 'tracking') return;
+      setTab('tracking');
+      void chrome.storage.session.remove('popupTab');
+    });
     inspectActiveTab().then(setPage, () => setPage({ kind: 'unsupported', reason: 'Something went wrong reading this page.' }));
   }, []);
 
@@ -401,11 +406,13 @@ function Tracking({ domain, plan, currency }: { domain: string; plan: Plan; curr
 
   const track = async () => {
     setMsg('');
-    // The popup can close while Chrome shows the prompt, so the background
-    // finishes the job via permissions.onAdded using this marker.
+    // Chrome closes the popup while its prompt shows (first Track only), so the
+    // background finishes the job via permissions.onAdded using this marker.
     void chrome.storage.local.set({ pendingTrack: domain });
     // No await before this call: the prompt must come straight from the click.
-    const granted = await chrome.permissions.request({ origins: [`https://${domain}/*`] });
+    // Once all-sites access is granted this resolves at once with no prompt.
+    const granted = await chrome.permissions.request({ origins: [ALL_SITES] });
+    void chrome.storage.local.remove('pendingTrack');
     if (!granted) return setMsg('Site access is needed to check this store daily.');
     await addTracked(domain);
     setMsg('Tracking. Taking the first snapshot now…');
@@ -413,7 +420,6 @@ function Tracking({ domain, plan, currency }: { domain: string; plan: Plan; curr
   };
   const untrack = async () => {
     await forgetStore(domain);
-    await chrome.permissions.remove({ origins: [`https://${domain}/*`] }).catch(() => false);
   };
   const current = tracked.find((t) => t.domain === domain);
 

@@ -1,4 +1,4 @@
-import { APP_NAME } from './config';
+import { ALL_SITES, APP_NAME } from './config';
 import { CHANGE_LABELS, diffSnapshots, toSnapshot, type Change } from './diff';
 import { canUsePro, extpay, getPlan, refreshPlan } from './pay';
 import { fetchProducts, nativeFetchText, politeFetcher } from './shopify';
@@ -76,9 +76,17 @@ function notify(domain: string, changes: Change[]) {
 
 chrome.permissions.onAdded.addListener(async ({ origins = [] }) => {
   const { pendingTrack } = await chrome.storage.local.get('pendingTrack');
-  if (typeof pendingTrack !== 'string' || !origins.includes(`https://${pendingTrack}/*`)) return;
+  if (typeof pendingTrack !== 'string' || !origins.some((o) => o === ALL_SITES || o === `https://${pendingTrack}/*`)) return;
   await chrome.storage.local.remove('pendingTrack');
   await addTracked(pendingTrack);
+  // Chrome closed the popup for the prompt: reopen it on the Tracking tab.
+  // openPopup needs Chrome 127+; older versions just leave it closed.
+  await chrome.storage.session.set({ popupTab: 'tracking' });
+  try {
+    await chrome.action.openPopup();
+  } catch {
+    await chrome.storage.session.remove('popupTab');
+  }
   void checkAll(pendingTrack);
 });
 

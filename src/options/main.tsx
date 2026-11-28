@@ -39,7 +39,6 @@ function Options() {
   const remove = async (domain: string) => {
     if (!confirm(`Stop tracking ${domain} and delete its history?`)) return;
     await forgetStore(domain);
-    await chrome.permissions.remove({ origins: [`https://${domain}/*`] }).catch(() => false);
   };
   const backup = async () => download(`${APP_NAME.toLowerCase()}-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(await exportAll()), 'application/json');
   const restore = async (file?: File) => {
