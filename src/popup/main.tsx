@@ -145,7 +145,11 @@ function App() {
           </nav>
           <div class="main" id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
             {products?.limited && (
-              <p class="notice">Limited data: this store blocks its product feed, so only the first {products.products.length} products were read.</p>
+              <p class="notice">
+                {products.products.length
+                  ? `Limited data: this store blocks its product feed, so only the first ${products.products.length} products were read.`
+                  : 'This store blocks its product feed, so its products could not be read.'}
+              </p>
             )}
             {tab === 'overview' && <Overview page={page} products={products} progress={progress} error={productError} />}
             {tab === 'apps' && <Apps info={page.info} />}
@@ -236,8 +240,8 @@ function Overview({ page, products, progress, error }: { page: StorePage; produc
           <ul class="list">
             {pixels.map((p) => (
               <li key={p.name}>
-                <span class="grow">{p.name}</span>
-                <code class="small">{p.ids.length ? p.ids.join(', ') : 'ID not visible'}</code>
+                <span class="nowrap">{p.name}</span>
+                <code class="small grow ids">{p.ids.length ? p.ids.join(', ') : 'ID not visible'}</code>
               </li>
             ))}
           </ul>

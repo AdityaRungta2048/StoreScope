@@ -71,6 +71,7 @@ p { margin: 4px 0; }
 .grow { flex: 1; min-width: 0; }
 .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nowrap { white-space: nowrap; }
+.ids { text-align: right; overflow-wrap: anywhere; }
 .muted { color: var(--muted); }
 .small { font-size: 11px; }
 .error { color: var(--danger); }
