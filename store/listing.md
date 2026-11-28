@@ -67,7 +67,7 @@ StoreScope helps users research online stores built on Shopify by showing public
 
 **Host permission https://extensionpay.com/\*** – Required by ExtensionPay, the payment provider, to confirm a purchase or trial and unlock Pro features.
 
-**Optional host permission https://\*/\*** – Never requested at install. When the user clicks "Track store", StoreScope asks for access to that single store's origin so the daily check can read its public product data. Users can remove it at any time.
+**Optional host permission https://\*/\*** – Never requested at install. The first time the user clicks "Track store", StoreScope asks once for this access so the daily background check can read the public product data (`/products.json`, collection and product pages) of the stores the user chose to track. Asking once instead of per store keeps the popup open on later Track clicks, because Chrome closes the popup while a permission prompt is shown. It is used only for tracked stores, never to read pages the user browses, and users can remove it at any time in Chrome's extension settings.
 
 ## Remote code
 
