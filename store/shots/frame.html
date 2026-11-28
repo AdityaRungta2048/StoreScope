@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>StoreScope screenshot</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 1280px; height: 800px; overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    color: #fff;
+    background: radial-gradient(1200px 700px at 15% 10%, #13917c 0%, #0a6b5c 45%, #06463c 100%);
+    display: flex; align-items: center; gap: 64px; padding: 0 96px;
+  }
+  .copy { flex: 1; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 600; opacity: .95; margin-bottom: 36px; }
+  .brand img { width: 40px; height: 40px; border-radius: 9px; background: #fff; padding: 4px; }
+  h1 { font-size: 50px; line-height: 1.12; margin: 0 0 22px; font-weight: 700; letter-spacing: -.01em; }
+  p { font-size: 21px; line-height: 1.5; margin: 0; color: #d4efe9; max-width: 520px; }
+  .popup {
+    width: 475px; height: 738px; border-radius: 14px; overflow: hidden; flex: none;
+    background: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, .35), 0 0 0 1px rgba(255, 255, 255, .08);
+  }
+  .popup iframe { width: 380px; height: 590px; border: 0; transform: scale(1.25); transform-origin: 0 0; display: block; }
+
+  body.tile { width: 440px; height: 280px; padding: 0 36px; gap: 0; }
+  body.tile .brand { font-size: 34px; margin-bottom: 14px; gap: 14px; }
+  body.tile .brand img { width: 56px; height: 56px; border-radius: 12px; padding: 6px; }
+  body.tile p { font-size: 19px; line-height: 1.35; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="brand"><img src="/icons/icon.svg" alt="" />StoreScope</div>
+    <h1 id="title"></h1>
+    <p id="sub"></p>
+  </div>
+  <div class="popup" id="popup"><iframe id="frame" title="StoreScope popup"></iframe></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById('title').textContent = q.get('title') || '';
+  document.getElementById('sub').textContent = q.get('sub') || '';
+  if (q.get('kind') === 'tile') {
+    document.body.className = 'tile';
+    document.getElementById('popup').remove();
+    document.getElementById('title').remove();
+  } else {
+    const frame = document.getElementById('frame');
+    frame.src = `/popup/index.html?view=${encodeURIComponent(q.get('view') || 'overview')}`;
+    // Fit the card to the popup's real height, as Chrome sizes the popup to its content (max 590px).
+    setInterval(() => {
+      const el = frame.contentDocument && frame.contentDocument.querySelector('.popup');
+      if (!el) return;
+      const h = Math.min(590, el.getBoundingClientRect().height);
+      frame.style.height = `${h}px`;
+      document.getElementById('popup').style.height = `${h * 1.25}px`;
+    }, 50);
+  }
+</script>
+</body>
+</html>
