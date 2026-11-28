@@ -16,6 +16,7 @@ StoreScope has no server. We never receive, see, sell or share this data. You ca
 
 - When you click the toolbar icon, it reads the page you are on (HTML and public page variables) to detect the theme, apps and ad pixels.
 - It requests public product pages and public JSON endpoints of the stores you look at or track: the same data any visitor's browser can load. It never logs in to anything.
+- The first time you track a store, Chrome asks you to allow access to websites. StoreScope uses it only for the daily check of the stores you chose to track, never to read the pages you browse. You can remove it at any time in Chrome's extension settings.
 
 ## Payments
 
