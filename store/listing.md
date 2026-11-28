@@ -75,7 +75,8 @@ No. All code is bundled in the package. The extension only fetches data (JSON an
 
 ## Data usage disclosures
 
-- Does not collect personally identifiable information, health, financial, authentication, personal communications, location, web history or user activity data. (Payments: ExtensionPay collects the buyer's email and payment status; card details are handled by Stripe.)
+- Checked: **Personally identifiable information** (ExtensionPay stores the buyer's email when they upgrade or start a trial), **Financial and payment information** (ExtensionPay/Stripe process the payment and the extension reads paid/trial status; card details never reach StoreScope), **Website content** (reads the current store's page HTML and saves tracked stores' product titles and prices on the device).
+- Not checked: health, authentication, personal communications, location, web history, user activity.
 - Data is not sold or transferred to third parties, not used for unrelated purposes and not used for creditworthiness.
 
 ## Screenshots to capture (1280×800 or 640×400)
