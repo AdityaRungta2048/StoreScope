@@ -24,6 +24,7 @@ $shots = @(
   @{ file = 'screenshot-2-apps'; view = 'apps'; title = 'Spot every app they use'; sub = 'Reviews, email & SMS, upsells, subscriptions and 50+ more, grouped by category.' },
   @{ file = 'screenshot-3-products'; view = 'products'; title = 'Find their bestsellers'; sub = 'Top 30 in rank order, launch pace per week and a full CSV export of every variant.' },
   @{ file = 'screenshot-4-tracking'; view = 'tracking'; title = 'Track price changes daily'; sub = 'New products, price drops, sales and sell-outs in one feed, with price history per product.' },
+  @{ file = 'marquee-promo-tile'; kind = 'marquee'; view = 'overview'; title = 'See how any Shopify store is built'; sub = 'Theme, apps, ad pixels, bestsellers and daily price tracking for any Shopify store.'; w = 1400; h = 560 },
   @{ file = 'small-promo-tile'; kind = 'tile'; sub = 'See how any Shopify store is built'; w = 440; h = 280 }
 )
 
